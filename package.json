@@ -1,0 +1,39 @@
+{
+  "name": "qr-studio-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QR Studio – Advanced local QR code generator, customizer, scanner, bulk exporter, and gallery as a Chrome Manifest V3 extension.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build:ui": "vite build",
+    "build:bg": "vite build --config vite.config.bg.ts",
+    "build": "npm run typecheck && npm run build:ui && npm run build:bg",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "icons": "node scripts/generate-icons.mjs",
+    "package": "node scripts/package-zip.mjs"
+  },
+  "dependencies": {
+    "jspdf": "^2.5.2",
+    "jsqr": "^1.4.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.468.0",
+    "papaparse": "^5.4.1",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/papaparse": "^5.3.15",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}
